@@ -1,4 +1,4 @@
-# Paper Review Notes · 文献综述精读
+# Paper Review · 文献综述精读
 
 把指定的论文标题、摘要、原文或 PDF 整理为中文 Markdown 笔记，聚焦一个问题：**这篇论文能支持综述里的哪句话？**
 
@@ -10,10 +10,10 @@
 
 ## 使用
 
-这是一个 Skill，不是独立运行的论文生成器。把 [paper-review-notes](paper-review-notes/) 整个目录放到支持该格式的客户端技能目录，保留目录结构；不要覆盖已有同名技能。按客户端要求刷新技能。
+这是一个 Skill，不是独立运行的论文生成器。请将仓库内含有 `SKILL.md` 的 [paper-review/](paper-review/) 子目录复制到客户端的技能目录，不要复制整个仓库；不要覆盖已有同名技能。按客户端要求刷新技能。
 
 ```text
-$paper-review-notes 请精读我附上的论文。我的综述问题是：评价指标如何影响模型的选择？
+$paper-review 请精读我附上的论文。我的综述问题是：评价指标如何影响模型的选择？
 ```
 
 批量阅读可追加“逐篇保留全部章节与 20 项自检，另给一张证据矩阵，标出哪些结论不能直接比较”。
@@ -25,16 +25,16 @@ $paper-review-notes 请精读我附上的论文。我的综述问题是：评价
 RapidOCR 和 ONNX Runtime。建议使用独立虚拟环境。依赖与授权边界见 [DEPENDENCIES.md](DEPENDENCIES.md)。
 在已激活的虚拟环境中可用 `uv pip install -r requirements.txt`；仅需 OCR 时再安装 `requirements-ocr.txt`。
 
-在仓库根目录运行以下命令。使用自己有权处理的 PDF，并先依据 [本地取证说明](paper-review-notes/references/local-evidence.md) 生成符合格式的草稿。脚本不负责撰写笔记。
+在仓库根目录运行以下命令。使用自己有权处理的 PDF，并先依据 [本地取证说明](paper-review/references/local-evidence.md) 生成符合格式的草稿。脚本不负责撰写笔记。
 
 ```shell
-python -I -X utf8 paper-review-notes/scripts/pdf_evidence.py paper.pdf --output layout.json --previews formulas
-python -I -X utf8 paper-review-notes/scripts/finish_notes.py draft.md --pdf paper.pdf --index layout.json --strict-columns --output notes.md
+python -I -X utf8 paper-review/scripts/pdf_evidence.py paper.pdf --output layout.json --previews formulas
+python -I -X utf8 paper-review/scripts/finish_notes.py draft.md --pdf paper.pdf --index layout.json --strict-columns --output notes.md
 python -I -X utf8 tests/test_columns.py -v
 python -I -X utf8 tests/test_evidence.py -v
 ```
 
-**专项工具**（均在 `paper-review-notes/scripts/` 下，参数和 JSON 示例见[取证说明](paper-review-notes/references/local-evidence.md)）：
+**专项工具**（均在 `paper-review/scripts/` 下，参数和 JSON 示例见[取证说明](paper-review/references/local-evidence.md)）：
 
 | 工具 | 工作方式 | 明确限制 |
 |---|---|---|

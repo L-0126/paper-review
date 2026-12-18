@@ -7,7 +7,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPTS = ROOT / "paper-review-notes" / "scripts"
+SCRIPTS = ROOT / "paper-review" / "scripts"
 FINISH = runpy.run_path(str(SCRIPTS / "finish_notes.py"))
 SAMPLE = {
     "captions": [],

@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-SKILL = Path(__file__).resolve().parents[1] / "paper-review-notes"
+SKILL = Path(__file__).resolve().parents[1] / "paper-review"
 SCRIPTS = SKILL / "scripts"
 PDF = runpy.run_path(str(SCRIPTS / "pdf_evidence.py"))
 OCR = runpy.run_path(str(SCRIPTS / "ocr_pages.py"))

@@ -1,5 +1,5 @@
 ---
-name: paper-review-notes
+name: paper-review
 description: >-
   为文献综述逐篇精读用户提供的论文标题、摘要、全文或 PDF，生成中文 Markdown 综述笔记。
   适用于核查扫描页、公式与跨页表格、整理图表和引文、拟写可改写句、做 20 项自检或生成多篇论文证据矩阵。
