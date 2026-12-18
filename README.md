@@ -2,7 +2,7 @@
 
 **这篇论文能支持综述里的哪句话？** 把论文和综述问题一起交给 AI，得到一份带出处的中文 Markdown 笔记。先看关键对照和引用边界，再按需查看方法、图表、可改写句和 20 项自检。
 
-[看完整笔记](examples/qd-detr.md) · [安装](#安装) · [使用示例](#使用示例) · [复现校验](#复现校验) · [常见问题](#常见问题)
+[看完整笔记](examples/qd-detr.md) · [安装](#安装) · [使用示例](#使用示例) · [复现校验](#复现校验) · [常见问题](#常见问题) · [版本记录](CHANGELOG.md)
 
 ## 实际效果
 
@@ -193,7 +193,7 @@ uv pip install --python .venv -r requirements.txt
 - **跨页表**：`stitch_table.py` 依据人工确认的列位、表头和单位整理跨页行，不自动推断续表中的组名和脚注。
 - **公式**：给 `pdf_evidence.py` 增加 `--previews work/formulas` 可生成候选公式预览，需人工核符号与编号。
 - **多篇比较**：`evidence_matrix.py` 核查各篇笔记及其哈希，提取关键证据与边界，不自动合并效应量。
-- **开发测试**：在装有 PDF 依赖的环境中运行 `python -I -X utf8 -m unittest discover -s tests`。测试使用合成材料，不下载论文。
+- **开发测试**：在装有 PDF 依赖的环境中运行 `python -I -X utf8 -m unittest discover -s tests`。测试使用合成材料和仓库内的示例笔记，不下载论文。
 
 参数、坐标标注与 JSON 格式见[本地取证说明](paper-review/references/local-evidence.md)。
 
@@ -204,6 +204,20 @@ uv pip install --python .venv -r requirements.txt
 - **搜不到技能？** 确认路径中只有一层 `paper-review`，且里面直接有 `SKILL.md`。检查当前客户端、提供方和同名技能，再刷新技能列表或重启客户端。
 - **命令行可用，AI 却说缺依赖？** 安装目录与 Python 环境是分开的。让客户端使用你刚测试过的虚拟环境解释器；无法运行时，请它标注哪些步骤仅做了人工核对。
 - **如何更新？** 先备份已有版本，检查是否为共享链接。如果是链接，只更新它指向的来源；若是手动副本，确认无本地改动后再替换整个内层目录。
+
+## 自动检查
+
+向 `main` 推送、提交拉取请求，或在 Actions 中手动运行[检查工作流](.github/workflows/ci.yml)时，会执行两项独立检查：
+
+- **回归测试**：使用 Python 3.11 运行测试、检查示例能否用于证据矩阵，并通过命令行验证示例的章节与自检格式。CI 不下载论文、不运行 OCR，也不验证论文事实。
+- **密钥扫描**：校验 [Gitleaks](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1) 的下载摘要，再扫描检出的 Git 历史，隐藏命中值。没有命中不等于绝对安全。发现真实密钥时请先撤销或轮换，勿在 Issue 中粘贴原值。
+
+已安装 Gitleaks 8.30.1 时，可在仓库根目录分别检查已提交的历史和待提交的改动：
+
+```sh
+gitleaks git --redact=100 --ignore-gitleaks-allow --log-opts="--all --full-history --diff-merges=first-parent" .
+gitleaks git --redact=100 --ignore-gitleaks-allow --staged .
+```
 
 ## 隐私与许可
 

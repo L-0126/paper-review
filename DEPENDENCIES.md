@@ -19,4 +19,11 @@
 - `PP-OCRv6_rec_small.onnx`
 
 依赖清单不是包含所有传递依赖的锁文件或完整授权清单。分发安装器、镜像、库、字体、
-其他权重或论文材料前，另查所用版本和文件的版权及许可条件。测试代码只用虚构材料，不会获取论文或模型。
+其他权重或论文材料前，另查所用版本和文件的版权及许可条件。回归测试使用合成材料和仓库内的示例笔记，不会获取论文或模型。
+
+## 仅用于维护
+
+[GitHub Actions 工作流](.github/workflows/ci.yml)引用 [checkout](https://github.com/actions/checkout)、
+[setup-python](https://github.com/actions/setup-python)，并从官方发行页下载并校验
+[Gitleaks](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1)。
+这些工具不随 Skill 分发，正常使用不需要安装它们。
