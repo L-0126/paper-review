@@ -1,0 +1,3 @@
+interface:
+  display_name: "文献综述精读（20 项）"
+  short_description: "只据所给论文提取综述证据，标明出处，区分作者结论与 AI 评价，逐项核对 20 项"
